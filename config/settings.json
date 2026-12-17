@@ -1,0 +1,46 @@
+{
+  "project": {
+    "name": "Witcher Codex",
+    "language": "en"
+  },
+  "corpus": {
+    "target_documents": 1500,
+    "min_document_length": 100,
+    "encoding": "utf-8"
+  },
+  "chunking": {
+    "chunk_size": 220,
+    "chunk_overlap": 33
+  },
+  "embeddings": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "dimension": 384,
+    "batch_size": 64
+  },
+  "vector_store": {
+    "type": "chroma",
+    "collection": "witcher_codex",
+    "metric": "cosine"
+  },
+  "retrieval": {
+    "dense_candidates": 20,
+    "sparse_candidates": 20,
+    "top_k": 5,
+    "rrf_k": 60
+  },
+  "generation": {
+    "model": "qwen2.5:3b",
+    "base_url": "http://localhost:11434",
+    "temperature": 0.0,
+    "context_window": 4096,
+    "max_retries": 1
+  },
+  "paths": {
+    "raw_data": "data/raw/",
+    "documents": "data/processed/documents.jsonl",
+    "chunks": "data/processed/chunks.jsonl",
+    "vector_index": "data/index/chroma/",
+    "eval_set": "tests/eval-set.jsonl",
+    "gold_set": "tests/gold-set.jsonl"
+  }
+}

@@ -1,0 +1,27 @@
+# Witcher Codex
+# Python 3.11.9
+
+# Data ingestion and preprocessing
+py7zr
+mwparserfromhell
+beautifulsoup4
+
+# Tokenization and embeddings
+transformers
+sentence-transformers
+
+# Vector storage
+chromadb
+
+# Sparse retrieval
+rank-bm25
+
+# Local LLM integration
+ollama
+
+# Data validation
+pydantic
+
+# Testing and evaluation
+pytest
+matplotlib
