@@ -160,3 +160,130 @@ def test_repeatable_quota_selection(config):
 def test_insufficient_candidates(config):
     with pytest.raises(ValueError, match="Insufficient candidates"):
         select_candidates([], config)
+
+
+
+@pytest.mark.parametrize("link", ["[[es:Travik]]", "[[ru:Арек]]", "[[zh-hans:名字]]"])
+def test_language_links(link):
+    assert clean_text(f"Travik\n{link}") == "Travik"
+
+
+def test_branch_conditions():
+    source = (
+        "{{Condition|If Geralt freed [[Ghost|the spirit]]}} Travik survived.\n"
+        "{{Condition|If Geralt killed the spirit}} Travik died."
+    )
+    assert clean_text(source).splitlines() == [
+        "If Geralt freed the spirit: Travik survived.",
+        "If Geralt killed the spirit: Travik died.",
+    ]
+
+
+@pytest.mark.parametrize(("template", "title"), [
+    ("TLW", "The Last Wish"),
+    ("BoE", "Blood of Elves"),
+    ("TTotS", "The Tower of the Swallow"),
+    ("TLotL", "The Lady of the Lake"),
+])
+def test_book_titles(template, title):
+    assert clean_text("In {{" + template + "}}.") == f"In {title}."
+
+
+@pytest.mark.parametrize("heading", ["Tips", "Combat tactics", "Quotes", "{{Hexer}}"])
+def test_removed_sections(heading):
+    result = clean_text(f"Intro\n=={heading}==\nSkip\n==History==\nKeep")
+    assert "Skip" not in result
+    assert "Keep" in result
+
+
+def test_nested_episode_notes():
+    source = "Iola\n* In {{Hexer}} TV series\n** Episodes\n*** 09\n* Keep this."
+    assert clean_text(source).split() == ["Iola", "Keep", "this."]
+
+
+def test_patch_notes():
+    assert clean_text("Lore\n* The command {{Code Font|x}}\n** Fixed in {{Patch|patch=4}}.") == "Lore"
+
+
+def test_yrrhedes(config):
+    meta = extract_metadata("[[Category:Yrrhedes locations]][[Category:Settlements]]")
+    assert is_excluded_article("Kreza", meta, config)
+
+
+def test_dialogue_and_titles():
+    assert clean_text('He gives the sword along with the words: "Take it."') == "He gives the sword."
+    assert clean_text('The quest "Family Matters" begins.') == 'The quest "Family Matters" begins.'
+    assert "eight" not in clean_text('He wrote: "one two three four five six seven eight nine ten".')
+
+
+def test_question_in_a_dialogue_note():
+    assert clean_text('Lore\nAfter asking her "Where is he?" he left.') == "Lore"
+
+
+def test_quote_filter_keeps_book_names():
+    text = clean_text('He read "Half a Century of Poetry". "See that?"')
+    assert "Half a Century of Poetry" in text
+    assert "See that?" not in text
+
+
+@pytest.mark.parametrize("line", [
+    'Ending #1: "I know what happened." then "Go now."',
+    'He chose the dialogue option "Wait here".',
+    'The guard said: “Stay here.”',
+    '"I served in the Banner."',
+    'He asked "Where? Inside the tower?"',
+    'He left [quotation omitted] behind.',
+])
+def test_omit_dialogue_without_markers(line):
+    assert clean_text(line) == ""
+
+
+def test_preserve_context_and_branch():
+    source = '{{Condition|If Geralt stays}} He said "I will help." The guard leaves.'
+    assert clean_text(source) == "If Geralt stays: The guard leaves."
+
+
+def test_surrounding_sentences():
+    source = 'Ciri arrived. He replied: "I know. We must leave!" They rode on.'
+    assert clean_text(source) == "Ciri arrived. They rode on."
+
+
+@pytest.mark.parametrize("title", [
+    "Half a Century of Poetry", "The Edge of the World",
+    "Geralt Roger Eric du Haute-Bellegarde", "The Land of a Thousand Fables",
+    "The Battle of Kaer Morhen",
+])
+def test_preserve_names_and_titles(title):
+    text = f'The entry mentions "{title}".'
+    assert clean_text(text) == text
+
+
+def test_quest_phases_only():
+    source = "==Walkthrough==\nStory\n==Phases==\n===Start===\nJournal\n==History==\nKeep"
+    text = clean_text("{{Infobox Quest1}}\n" + source)
+    assert "Story" in text and "Keep" in text
+    assert "Journal" not in text and "Start" not in text
+    assert "Phases" in clean_text(source)
+
+
+@pytest.mark.parametrize("name", [
+    "Map description", "The Witcher 2 Digital Artbook description",
+    "{{Tw3}} cut content", "Early leaked materials", "Information from leaked materials",
+])
+def test_exclude_source_sections(name):
+    result = clean_text(f"Intro\n=={name}==\nSkip\n===More===\nSkip\n==History==\nKeep")
+    assert result.split() == ["Intro", "History", "Keep"]
+
+
+def test_empty_sections():
+    source = "Intro\n==People==\n===Staff===\n{{List}}\n===Alumni===\nCiri\n==Locations=="
+    assert clean_text(source).split() == ["Intro", "People", "Alumni", "Ciri"]
+
+
+def test_scene_paths():
+    assert clean_text('Intro\n"quests/test.w2scene"\nEnd').split() == ["Intro", "End"]
+
+
+def test_unquoted_conversation():
+    text = "Intro\n* Have you heard the latest rumors about Iorveth?\n* Reply\nNext paragraph"
+    assert clean_text(text).split() == ["Intro", "Next", "paragraph"]

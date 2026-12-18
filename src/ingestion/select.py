@@ -68,6 +68,8 @@ def is_excluded_article(title: str, metadata: ArticleMetadata, config: dict) -> 
         return True
     if any(x.lower() in name for x in config["excluded_title_fragments"]):
         return True
+    if any(c == "yrrhedes" or c.startswith("yrrhedes ") for c in metadata.categories):
+        return True
     if title in config["title_classes"]:
         return False
 
