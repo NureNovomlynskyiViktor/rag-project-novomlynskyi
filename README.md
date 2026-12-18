@@ -1,99 +1,63 @@
 # Witcher Codex
 
-An intelligent encyclopedia of The Witcher universe using
-Retrieval-Augmented Generation (RAG).
+An educational Retrieval-Augmented Generation (RAG) project for readers of
+Andrzej Sapkowski’s books and players of CD Projekt RED’s Witcher games.
 
-## About
+The goal is to answer questions such as “How do the Wolf and Cat Schools differ?”,
+cite supporting articles and flag insufficient evidence.
 
-Witcher Codex is an educational project designed to provide
-source-grounded answers about the literary universe of Andrzej
-Sapkowski and the video games developed by CD Projekt RED.
-
-The target users are players, readers and fans interested
-in characters, history, locations, creatures and mythology.
-
-Example queries:
-
-- Who is Geralt of Rivia?
-- What is the Conjunction of the Spheres?
-- What is Kaer Morhen?
-- How do the Wolf and Cat Schools differ?
-
-The system is designed to provide answers with source citations
-and refuse to answer when the available context is insufficient.
-
-## Architecture
-
-The system follows a modular architecture with hybrid retrieval,
-local response generation and citation validation.
-
-![Architecture](reports/lab-1/architecture.png)
-
-## Technology Stack
-
-| Component | Technology |
-|---|---|
-| Programming language | Python 3.11.9 |
-| Vector storage | ChromaDB |
-| Embedding model | all-MiniLM-L6-v2 |
-| Generative model | Qwen 2.5 3B |
-| LLM runtime | Ollama |
-| Hybrid retrieval | Dense + BM25 + RRF |
-| Data format | JSONL |
-| Interface | CLI |
+**Current status:** Corpus preparation, chunking and analysis are complete.
+Retrieval, answer generation and citation validation are planned.
 
 ## Dataset
 
-- Source: [Witcher Wiki](https://witcher.fandom.com/)
-- Language: English
-- Target corpus size: 1,500 documents
-- Source format: MediaWiki XML dump
-- Dump date: 2026-01-22
-- License: CC BY-SA 3.0, unless otherwise noted
+The repository includes 1,500 English articles from [Witcher Wiki](https://witcher.fandom.com/)
+and 6,306 overlapping chunks. Each chunk keeps the article URL, revision ID
+and position in the source document.
 
-See [DATA_LICENSE.md](DATA_LICENSE.md) for licensing details,
-attribution and content restrictions.
+- [Documents](data/processed/documents.jsonl) and [chunks](data/processed/chunks.jsonl)
+- [Data card and statistics](reports/lab-2/data-card.md)
+- [License and attribution](DATA_LICENSE.md) — CC BY-SA 3.0 unless otherwise noted
 
-## Installation
+## Setup
 
-Requirements: Python 3.11, Git and Ollama.
-
-Clone the repository:
-
-```bash
-git clone https://github.com/NureNovomlynskyiViktor/rag-project-novomlynskyi.git
-cd rag-project-novomlynskyi
-```
-
-Create a virtual environment and install dependencies:
+From the repository root, using Python 3.11 and Windows PowerShell:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest -q
 ```
 
-Download the generative model:
+## Rebuild the corpus
 
-```bash
-ollama pull qwen2.5:3b
+To regenerate the files, place the [MediaWiki archive](https://s3.amazonaws.com/wikia_xml_dumps/w/wi/witcher_pages_current.xml.7z)
+in `data/raw/`. Check its MD5 against the data card to reproduce the same dataset.
+The pipeline reuses an existing XML file in that directory.
+
+```powershell
+python -m src.ingestion.pipeline
+python -m src.ingestion.analyze
 ```
 
-## Repository Structure
+The first run downloads the `sentence-transformers/all-MiniLM-L6-v2` tokenizer
+if needed. The pipeline uses 220-token windows with 33 tokens of overlap.
+Analysis writes three charts to [reports/lab-2/figures](reports/lab-2/figures/).
 
-```text
-src/          - Source code
-config/       - Project configuration
-reports/      - Laboratory reports and diagrams
-```
+See [settings](config/settings.json) and [article selection rules](config/selection.json).
 
-## Project Status
+## Architecture
 
-The project is currently at the design stage.
-Data processing, retrieval and generation components
-will be implemented in subsequent laboratory works.
+The planned CLI combines ChromaDB vector search with BM25 using reciprocal
+rank fusion. Local generation will use Qwen 2.5 3B via Ollama.
+To prepare the model for that stage, install Ollama and run `ollama pull qwen2.5:3b`.
 
-## Author
+![Witcher Codex architecture](reports/lab-1/architecture.png)
 
-Viktor Novomlynskyi  
-Group: ІПЗм-26-1  
-Kharkiv National University of Radio Electronics
+## Team
+
+- Lab 1 — Новомлинський Віктор
+- Lab 2 — Новомлинський Віктор, Алексієнко Євгеній
+
+ІПЗм-26-1 · Kharkiv National University of Radio Electronics
