@@ -18,10 +18,10 @@ sentence-transformers==6.3.0
 chromadb==1.5.9
 
 # Sparse retrieval
-rank-bm25
+rank-bm25==0.2.2
 
 # Local LLM integration
-ollama
+ollama==0.6.5
 
 # Data validation
 pydantic
