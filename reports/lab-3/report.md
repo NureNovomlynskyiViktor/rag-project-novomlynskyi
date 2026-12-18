@@ -1,5 +1,10 @@
 # Witcher Codex — Lab 3. Dense retrieval
 
+## Submission materials
+
+- [Full laboratory report (PDF, Ukrainian)](report.pdf)
+- [Video defense (YouTube, 4:58)](https://youtu.be/5xYlHMkAGmA)
+
 ## Corpus and model
 
 The English corpus contains 1,500 documents and 6,304 chunks. The original Lab 2 release had 6,306 chunks. During retrieval review, we identified journal sections hidden inside formatting tags. After fixing the section filter, we repeated quota-based selection. The Volunteer fell below the selection cutoff and Whatsoever a Man Soweth... entered the corpus. All 25 reference chunks retained their IDs and text.
