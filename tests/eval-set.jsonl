@@ -1,0 +1,25 @@
+{"query_id": "q001", "query": "What turned Geralt's hair white after he showed unusual tolerance during the Trial of the Grasses?", "relevant_chunk_id": "witcher-1801-0000", "category": "character"}
+{"query_id": "q002", "query": "What alias was Ciri's father, Emhyr var Emreis, using when he was with Pavetta?", "relevant_chunk_id": "witcher-2754-0000", "category": "character"}
+{"query_id": "q003", "query": "What name was Yennefer of Vengerberg given at birth?", "relevant_chunk_id": "witcher-2007-0000", "category": "character"}
+{"query_id": "q004", "query": "Why did people call Triss Merigold the Fourteenth of the Hill?", "relevant_chunk_id": "witcher-2035-0000", "category": "character"}
+{"query_id": "q005", "query": "Which village in Toussaint did Vesemir help defend from vampires in 1217?", "relevant_chunk_id": "witcher-2424-0002", "category": "character"}
+{"query_id": "q006", "query": "What is the nickname of the trail leading to Kaer Morhen?", "relevant_chunk_id": "witcher-1891-0000", "category": "location"}
+{"query_id": "q007", "query": "Why is Novigrad outside the authority of the kingdom that surrounds it?", "relevant_chunk_id": "witcher-3196-0000", "category": "location"}
+{"query_id": "q008", "query": "On which bank of the Pontar does Oxenfurt stand?", "relevant_chunk_id": "witcher-4701-0000", "category": "location"}
+{"query_id": "q009", "query": "Who founded the magical academy on Thanedd Island in 839?", "relevant_chunk_id": "witcher-8795-0000", "category": "location"}
+{"query_id": "q010", "query": "In Family Matters, which room must Geralt investigate to advance the quest even if he skips Tamara's room?", "relevant_chunk_id": "witcher-20892-0001", "category": "quest"}
+{"query_id": "q011", "query": "In The Whispering Hillock, what three things does the spirit ask Geralt to gather if he agrees to free it?", "relevant_chunk_id": "witcher-20898-0002", "category": "quest"}
+{"query_id": "q012", "query": "Which unfinished side quest fails when Geralt joins the war council to plan the defense of Kaer Morhen in The Witcher 3?", "relevant_chunk_id": "witcher-24670-0000", "category": "quest"}
+{"query_id": "q013", "query": "Which herbalist in White Orchard gives Geralt the quest On Death's Bed?", "relevant_chunk_id": "witcher-21513-0000", "category": "quest"}
+{"query_id": "q014", "query": "What does a bruxa look like when it sheds its human appearance?", "relevant_chunk_id": "witcher-2124-0000", "category": "creature"}
+{"query_id": "q015", "query": "Which aquatic creatures known as vodniks can live in both mill ponds and city sewers?", "relevant_chunk_id": "witcher-2133-0000", "category": "creature"}
+{"query_id": "q016", "query": "What did the giant Golyat use as a club when Geralt encountered him in Toussaint?", "relevant_chunk_id": "witcher-43721-0000", "category": "creature"}
+{"query_id": "q017", "query": "What traveling caravan serves as headquarters for the School of the Cat?", "relevant_chunk_id": "witcher-8143-0000", "category": "organization"}
+{"query_id": "q018", "query": "According to the School of the Wolf's history, which two groups led the mob that attacked Kaer Morhen in the second half of the 12th century?", "relevant_chunk_id": "witcher-9242-0001", "category": "organization"}
+{"query_id": "q019", "query": "What is the Elder Speech term for the gene also called the Lara gene?", "relevant_chunk_id": "witcher-9355-0000", "category": "concept"}
+{"query_id": "q020", "query": "Under the Law of Surprise, what is unknown when a rescued person promises a reward?", "relevant_chunk_id": "witcher-3571-0000", "category": "concept"}
+{"query_id": "q021", "query": "Which two economic activities account for Redania's wealth?", "relevant_chunk_id": "witcher-2564-0000", "category": "region"}
+{"query_id": "q022", "query": "Who elects the King of the Skellige Isles?", "relevant_chunk_id": "witcher-3574-0000", "category": "region"}
+{"query_id": "q023", "query": "How long before the events of the novels did the Conjunction of the Spheres occur?", "relevant_chunk_id": "witcher-4098-0000", "category": "event"}
+{"query_id": "q024", "query": "Which peace agreement followed the Northern victory at Brenna the next month?", "relevant_chunk_id": "witcher-3982-0000", "category": "event"}
+{"query_id": "q025", "query": "In the first Witcher game, why is Aerondight a poor choice against human opponents?", "relevant_chunk_id": "witcher-3565-0000", "category": "artifact"}
