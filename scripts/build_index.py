@@ -9,12 +9,14 @@ from time import perf_counter
 
 from src.embeddings.index import build, load_inputs, verify
 
+from src.embeddings.representation import settings_for
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def worker(action, path):
+def worker(action, path, with_title):
     import chromadb
-    rows, vectors, name = load_inputs(ROOT)
+    rows, vectors, name = load_inputs(ROOT, with_title)
     start = perf_counter()
     client = chromadb.PersistentClient(path=str(path))
     if action == "build":
@@ -33,16 +35,17 @@ def main():
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--worker", choices=["build", "verify"], help=argparse.SUPPRESS)
     parser.add_argument("--path", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--with-title", action="store_true")
     args = parser.parse_args()
     if args.worker:
-        worker(args.worker, args.path)
+        worker(args.worker, args.path, args.with_title)
         return
     cfg = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8-sig"))
-    target = ROOT / cfg["paths"]["vector_index"]
+    target = ROOT / settings_for(cfg, args.with_title)["paths"]["vector_index"]
 
     def run(action, folder):
         subprocess.run([sys.executable, "-m", "scripts.build_index", "--worker",
-                        action, "--path", str(folder)], cwd=ROOT, check=True)
+                        action, "--path", str(folder)] + (["--with-title"] if args.with_title else []), cwd=ROOT, check=True)
 
     print("WITCHER CODEX - PERSISTENT VECTOR INDEX", flush=True)
     if args.verify_only:

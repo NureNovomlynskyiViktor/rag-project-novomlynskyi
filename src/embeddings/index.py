@@ -5,17 +5,21 @@ import json
 import numpy as np
 
 from src.embeddings.encoder import read_chunks
+from src.embeddings.representation import cache_path, settings_for
 
 
-def load_inputs(root):
+def load_inputs(root, with_title=False):
     cfg = json.loads((root / "config/settings.json").read_text(encoding="utf-8-sig"))
     path = root / cfg["paths"]["chunks"]
-    store = cfg["vector_store"]
+    store = settings_for(cfg, with_title)["vector_store"]
     if store["type"] != "chroma" or store["metric"] != "cosine":
         raise ValueError("Expected Chroma with cosine distance")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     rows = read_chunks(path)
-    with np.load(root / "data/index/embeddings.npz", allow_pickle=False) as cache:
+    with np.load(cache_path(root, with_title), allow_pickle=False) as cache:
+        mode = cache["representation"].item() if "representation" in cache else "text"
+        if mode != ("title+text" if with_title else "text"):
+            raise ValueError("Embedding representation mismatch")
         if cache["chunks_sha256"].item() != digest:
             raise ValueError("Corpus SHA256 mismatch")
         if cache["model"].item() != cfg["embeddings"]["model"]:
