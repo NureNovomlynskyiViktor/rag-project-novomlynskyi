@@ -410,12 +410,21 @@ def prune_headings(text: str) -> str:
     # Emit headings only when their section or a child contains prose.
     pending = []
     output = []
+    excluded_level = None
     for line in text.splitlines():
         title = line.lstrip("\ue000")
         depth = len(line) - len(title)
+        # Formatting tags can hide headings from the top-level parser.
+        if excluded_level is not None:
+            if depth == 0 or depth > excluded_level:
+                continue
+            excluded_level = None
         if depth:
             while pending and pending[-1][0] >= depth:
                 pending.pop()
+            if normalize_name(title) in EXCLUDED_SECTIONS:
+                excluded_level = depth
+                continue
             pending.append((depth, title))
         elif line.strip():
             for _, heading in pending:

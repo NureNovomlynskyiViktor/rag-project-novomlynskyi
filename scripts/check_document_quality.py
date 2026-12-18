@@ -23,7 +23,7 @@ FLAGS = {
     "quotation markers": re.compile(r"\[quotation omitted\]", re.I),
     "language links": re.compile(r"^[a-z]{2,3}(?:-[a-z0-9]+)*:\S", re.M),
     "markup": re.compile(r"\[\[|\{\{|<ref\b|<table\b", re.I),
-    "unwanted headings": re.compile(r"^(?:Combat tactics|Tips|Quotes)$", re.M | re.I),
+    "unwanted headings": re.compile(r"^(?:Combat tactics|Tips|Quotes|Journal entr(?:y|ies)|Objectives)$", re.M | re.I),
     "adaptation markers": re.compile(r"\b(?:Netflix|The Hexer|TV series)\b", re.I),
 }
 # Recheck the original cases even if the new sample no longer contains them.
