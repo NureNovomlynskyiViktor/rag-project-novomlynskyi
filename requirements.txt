@@ -6,12 +6,16 @@ py7zr
 mwparserfromhell
 beautifulsoup4
 
+# Numerical computing
+numpy==2.4.6
+
 # Tokenization and embeddings
-transformers
-sentence-transformers
+torch==2.11.0
+transformers==5.27.1
+sentence-transformers==6.3.0
 
 # Vector storage
-chromadb
+chromadb==1.5.9
 
 # Sparse retrieval
 rank-bm25
