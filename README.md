@@ -8,7 +8,7 @@ checks a draft answer against a retrieved passage and shows the source URL
 and evidence. If it cannot support the answer, it returns
 `Insufficient information.`
 
-[Lab 4 report](reports/lab-4/report.md) · [Seven worked examples](reports/lab-4/rag-examples.md) · [Retrieval metrics](reports/lab-4/retrieval-results.md)
+[Lab 5 evaluation](reports/lab-5/report.md) · [Lab 4 report](reports/lab-4/report.md) · [Seven worked examples](reports/lab-4/rag-examples.md) · [Retrieval metrics](reports/lab-4/retrieval-results.md)
 
 ## Dataset
 
@@ -85,6 +85,24 @@ python -m scripts.search_hybrid "Where was the magical academy of Aretuza locate
 
 BM25 builds an in-memory index from the included chunks. Hybrid search also
 uses the title-aware Chroma index. See the [five-query comparison](reports/lab-4/retriever-comparison.md).
+
+## Evaluate the RAG system
+
+Validate the [36 gold questions](tests/gold-set.jsonl) and their evidence
+without running Ollama.
+
+```powershell
+python -m scripts.check_gold_set
+```
+
+The [Lab 5 report](reports/lab-5/report.md) covers retrieval, citation checks,
+refusals, paraphrases and prompt injection. The baseline retrieved 83.87% of
+the labeled evidence on average across 31 in-scope questions. All 19 accepted
+answers had valid citations, but three were incomplete or incorrect on review.
+Check the cited text, especially for comparisons that require several sources.
+
+For a new run, follow the [reproduction instructions](reports/lab-5/report.md#reproduce-the-evaluation)
+to preserve the recorded results. The default CLI still uses the Lab 4 pipeline.
 
 ## Compare Lab 3 embedding variants
 
