@@ -3,12 +3,12 @@
 An educational Retrieval-Augmented Generation (RAG) project for readers of
 Andrzej Sapkowski’s books and players of CD Projekt RED’s Witcher games.
 
-The goal is to answer questions such as “How do the Wolf and Cat Schools differ?”,
-cite supporting articles and flag insufficient evidence.
+Ask an English question in the terminal. Witcher Codex searches the wiki,
+checks a draft answer against a retrieved passage and shows the source URL
+and evidence. If it cannot support the answer, it returns
+`Insufficient information.`
 
-The current CLI retrieves the five closest passages for an English query.
-Each result includes a chunk ID, title, category, cosine similarity, excerpt
-and source URL. Answer generation and citation validation are planned.
+[Lab 4 report](reports/lab-4/report.md) · [Seven worked examples](reports/lab-4/rag-examples.md) · [Retrieval metrics](reports/lab-4/retrieval-results.md)
 
 ## Dataset
 
@@ -57,7 +57,36 @@ python -m scripts.search "Where was the magical academy of Aretuza located?" --w
 Use `--full` to read complete passages or `--top-k 10` to return ten results.
 Omitting `--with-title` selects the separate text-only index.
 
-## Compare retrieval methods
+## Ask a question
+
+The title-aware index above is sufficient for RAG. Install and start the Ollama
+application separately from the Python client. The default endpoint in
+[settings](config/settings.json) is `http://localhost:11434`. Download the
+model once with `ollama pull qwen2.5:3b`.
+
+```powershell
+python -m scripts.ask "Where was the School of the Wolf headquartered?"
+python -m scripts.ask "Who was the leader of the Wild Hunt?" --verbose
+python -m scripts.ask "What is the capital of Ukraine?" --json | ConvertFrom-Json
+```
+
+An accepted answer includes a citation such as `Kaer Morhen [1]`. The number
+indexes the current list of retrieved chunks. Use `--verbose` for ranks and
+failed attempts, or `--json` for one JSON object on standard output. A model
+or connection error returns a nonzero exit code. See the [Lab 4 report](reports/lab-4/report.md)
+for validation rules and limitations.
+
+### Inspect retrieval without Ollama
+
+```powershell
+python -m scripts.search_bm25 "Wraiths of Mörhogg" --top-k 5
+python -m scripts.search_hybrid "Where was the magical academy of Aretuza located?"
+```
+
+BM25 builds an in-memory index from the included chunks. Hybrid search also
+uses the title-aware Chroma index. See the [five-query comparison](reports/lab-4/retriever-comparison.md).
+
+## Compare Lab 3 embedding variants
 
 With the title-aware index in place, build the text-only baseline once.
 
@@ -114,15 +143,18 @@ See [settings](config/settings.json) and [article selection rules](config/select
 
 ## Architecture
 
-The next stage will combine ChromaDB vector search with BM25 using reciprocal
-rank fusion. Local generation will use Qwen 2.5 3B via Ollama.
-To prepare the model for that stage, install Ollama and run `ollama pull qwen2.5:3b`.
+Dense and BM25 search each supply up to 20 candidates. Reciprocal rank
+fusion (k = 60) selects five chunks. Qwen 2.5 3B chooses a supporting passage
+and drafts an answer. Python maps that passage to its source. A second call
+to the same model checks support. The system allows one retry.
+
+The original Lab 1 design is shown below.
 
 ![Witcher Codex architecture](reports/lab-1/architecture.png)
 
 ## Team
 
 - Lab 1 — Новомлинський Віктор
-- Labs 2 and 3 — Новомлинський Віктор, Алексієнко Євгеній
+- Labs 2–4 — Новомлинський Віктор, Алексієнко Євгеній
 
 ІПЗм-26-1 · Kharkiv National University of Radio Electronics
