@@ -5,6 +5,11 @@ check the cited passage. It is unreliable for the Lab 1 goal of comparing
 entities across articles. None of the six complex questions received a fully
 correct answer in the baseline run.
 
+## Submission materials
+
+- [Full laboratory report (PDF, Ukrainian)](report.pdf)
+- [Video defense (YouTube, 4:50)](https://youtu.be/lFofws_3O5M)
+
 ## What we measured
 
 The [gold set](../../tests/gold-set.jsonl) keeps the 25 [Lab 3 questions](../../tests/eval-set.jsonl)
