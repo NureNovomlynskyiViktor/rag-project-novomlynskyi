@@ -46,8 +46,8 @@ class TestEvaluateReranked(unittest.TestCase):
             (ev.ROOT / "config").mkdir()
             (ev.ROOT / "config/settings.json").write_text("{}")
             folder = ev.ROOT / "reports/lab-5"
-            folder.mkdir(parents=True)
-            baseline = folder / "evaluation-results.jsonl"
+            (folder / "evaluation").mkdir(parents=True)
+            baseline = folder / "evaluation" / "evaluation-results.jsonl"
             baseline.write_text(json.dumps(self.old))
             engine = hybrid.return_value
             engine.size, engine.top_k = 1, 5
@@ -59,5 +59,5 @@ class TestEvaluateReranked(unittest.TestCase):
             generate.assert_called_once_with(model.return_value, engine.dense, "Question?",
                                              engine.search.return_value)
             self.assertEqual(baseline.read_text(), json.dumps(self.old))
-            self.assertEqual(len(list((folder / "reranked-a").iterdir())), 3)
+            self.assertEqual(len(list((folder / "experiments" / "reranked-a").iterdir())), 3)
             self.assertRaises(FileExistsError, ev.main)

@@ -107,7 +107,7 @@ class TestMultiSource(unittest.TestCase):
 
     def test_protected_output(self):
         with TemporaryDirectory() as tmp:
-            (Path(tmp) / "multisource-b").mkdir()
+            (Path(tmp) / "experiments" / "multisource-b").mkdir(parents=True)
             self.assertRaises(FileExistsError, ask_b.evaluate, None, None, Path(tmp))
 
     def test_recall_is_chunk_based(self):

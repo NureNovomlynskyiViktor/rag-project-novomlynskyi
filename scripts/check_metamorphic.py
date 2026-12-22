@@ -117,7 +117,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--label", choices=["baseline", "optimized"], default="baseline")
     label = parser.parse_args().label
-    folder = ROOT / "reports/lab-5"
+    folder = ROOT / "reports/lab-5/evaluation"
     if any((folder / f"metamorphic-{label}.{ext}").exists() for ext in ("md", "jsonl")):
         parser.error(f"Existing {label} report. Archive both files before repeating this run.")
     from src.retrieval.hybrid import HybridSearch
@@ -140,7 +140,7 @@ def main():
     print("\nWITCHER CODEX - METAMORPHIC TESTS")
     print(settings)
     print(*summary(results), sep="\n")
-    print(f"Saved: reports/lab-5/metamorphic-{label}.md and .jsonl")
+    print(f"Saved: reports/lab-5/evaluation/metamorphic-{label}.md and .jsonl")
 
 
 if __name__ == "__main__":

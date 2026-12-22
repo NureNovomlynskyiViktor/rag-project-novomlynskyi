@@ -71,7 +71,7 @@ def main():
     print("\nWITCHER CODEX - RAG EVALUATION")
     print(settings)
     print(*summary(rows), sep="\n")
-    save(rows, ROOT / "reports/lab-5", settings)
+    save(rows, ROOT / "reports/lab-5/evaluation", settings)
 
 
 if __name__ == "__main__":

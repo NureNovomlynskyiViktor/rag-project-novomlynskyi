@@ -1,7 +1,7 @@
 # Manual review of single-source reranking A
 
-Compared the [baseline](../evaluation-results.jsonl) and [A](evaluation-results.jsonl)
-against the [gold answers](../../../tests/gold-set.jsonl) by query ID.
+Compared the [baseline](../../evaluation/evaluation-results.jsonl) and [A](evaluation-results.jsonl)
+against the [gold answers](../../../../tests/gold-set.jsonl) by query ID.
 This is a qualitative review by an AI assistant for team verification.
 A correct answer must supply every requested fact, allowing equivalent wording
 and alternative sources. Partial, incorrect and missing answers receive zero

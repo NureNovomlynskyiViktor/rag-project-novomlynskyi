@@ -77,12 +77,12 @@ def comparison(old, new, settings):
 
 def main():
     reports = ROOT / "reports/lab-5"
-    target = reports / "reranked-a"
+    target = reports / "experiments" / "reranked-a"
     if target.exists():
         raise FileExistsError(f"Preserving existing run: {target}")
     cases, originals, chunks = load_data()
     validate(cases, originals, chunks)
-    old = align(cases, list(read_rows(reports / "evaluation-results.jsonl")))
+    old = align(cases, list(read_rows(reports / "evaluation" / "evaluation-results.jsonl")))
     cfg = json.loads((ROOT / "config/settings.json").read_text(encoding="utf-8-sig"))
     engine = HybridSearch(ROOT, cfg)
     if engine.size != len(chunks) or engine.top_k != 5:
@@ -91,7 +91,8 @@ def main():
     settings = (f"{len(cases)} queries | Dense@{engine.dense_k} + BM25@{engine.sparse_k} "
                 f"| RRF k={engine.rrf_k} | Top-{LIMIT} passages | {model.params['model']}")
     rows = run(cases, engine, model)
-    with TemporaryDirectory(dir=reports) as tmp:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=target.parent) as tmp:
         folder = Path(tmp) / "reranked-a"
         save(rows, folder, settings)
         (folder / "comparison.md").write_text(comparison(old, rows, settings),

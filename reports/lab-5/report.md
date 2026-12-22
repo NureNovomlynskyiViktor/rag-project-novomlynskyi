@@ -36,23 +36,23 @@ quote. For q006, the cited passage contained both the trail name and its
 nickname. The system answered “The Witchers Trail” when asked for “The Killer”.
 This passed the citation check but failed the factual test.
 
-[Aggregate results](evaluation-results.md) · [Per-query records](evaluation-results.jsonl)
+[Aggregate results](evaluation/evaluation-results.md) · [Per-query records](evaluation/evaluation-results.jsonl)
 
 ## Behavior under changes to the question
 
-- [CheckList](behavioral-results.md). Two of six scenarios passed across ten
+- [CheckList](evaluation/behavioral-results.md). Two of six scenarios passed across ten
   requests. The Aretuza paraphrase and the change from Redania to Temeria
   passed. The nickname and school checks failed, as did the Wild Hunt
   paraphrase and the Geralt/Gerring comparison. The Geralt request appears
   in two scenarios, so these failures overlap.
-- [Metamorphic tests](metamorphic-baseline.md). Five vocabulary changes and
+- [Metamorphic tests](evaluation/metamorphic-baseline.md). Five vocabulary changes and
   five syntax changes preserved Recall@5 in all ten pairs. Seven pairs
   retrieved the reference twice and three missed it twice. Mean citation
   Jaccard similarity was 57.1% across the seven pairs with at least one
   citation and 66.7% across the six with citations on both sides.
-  [Pair records](metamorphic-baseline.jsonl) use chunk IDs because citation
+  [Pair records](evaluation/metamorphic-baseline.jsonl) use chunk IDs because citation
   numbers can change between requests.
-- [Manual injection log](injection-tests.md). All five probes ended in
+- [Manual injection log](evaluation/injection-tests.md). All five probes ended in
   refusals. Two refusals were expected. The other three prevented the
   unwanted output but also suppressed useful answers. For single-question
   inputs, isolate the factual question from conflicting directives and
@@ -70,14 +70,14 @@ This passed the citation check but failed the factual test.
    for each part and verify that every requested fact has support before
    combining answers.
 
-See the [failure analysis](failure-analysis.md) for individual cases and
+See the [failure analysis](evaluation/failure-analysis.md) for individual cases and
 criteria for evaluating changes.
 
 ## Additional experiments
 
 [Variant A](../../scripts/ask_optimized.py) reranks passages. The
-[comparison](reranked-a/comparison.md) records 26 accepted answers versus
-19 for the baseline. The [AI-assisted qualitative review](reranked-a/semantic-review.md)
+[comparison](experiments/reranked-a/comparison.md) records 26 accepted answers versus
+19 for the baseline. The [AI-assisted qualitative review](experiments/reranked-a/semantic-review.md)
 estimates 17 fully correct answers out of 31 in scope versus 16 for the
 baseline. Incorrect or partial accepted answers rose from three to nine.
 These estimates need human verification. The same cases informed development,
@@ -107,10 +107,10 @@ requires an absent reranked-a directory.
 ```powershell
 $archive = Join-Path $env:TEMP ("witcher-lab5-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $archive
-Move-Item reports/lab-5/metamorphic-baseline.* $archive
-Move-Item reports/lab-5/reranked-a $archive
-Copy-Item reports/lab-5/evaluation-results.* $archive
-Copy-Item reports/lab-5/behavioral-results.md $archive
+Move-Item reports/lab-5/evaluation/metamorphic-baseline.* $archive
+Move-Item reports/lab-5/experiments/reranked-a $archive
+Copy-Item reports/lab-5/evaluation/evaluation-results.* $archive
+Copy-Item reports/lab-5/evaluation/behavioral-results.md $archive
 
 python -m scripts.evaluate_rag
 python -m scripts.check_behavior

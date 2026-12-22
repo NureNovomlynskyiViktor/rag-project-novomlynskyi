@@ -114,7 +114,7 @@ def main():
                 f"{len(CASES)} tests | {sum(map(len, CASES.values()))} requests")
     print("WITCHER CODEX - BEHAVIORAL TESTS")
     print(settings)
-    save(run(engine, model), ROOT / "reports/lab-5/behavioral-results.md", settings)
+    save(run(engine, model), ROOT / "reports/lab-5/evaluation/behavioral-results.md", settings)
 
 
 if __name__ == "__main__":

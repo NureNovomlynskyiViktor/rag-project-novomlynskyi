@@ -82,7 +82,7 @@ def report(old, a, b, settings):
 
 
 def evaluate(engine, model, folder):
-    target = folder / "multisource-b"
+    target = folder / "experiments" / "multisource-b"
     if target.exists():
         raise FileExistsError(f"Existing run preserved: {target}")
     cases, originals, chunks = load_data()
@@ -90,7 +90,7 @@ def evaluate(engine, model, folder):
     if engine.top_k != 5 or engine.size != len(chunks):
         raise ValueError("Expected matching corpus and top_k=5")
     old, a = [align(cases, list(read_rows(d / "evaluation-results.jsonl")))
-              for d in (folder, folder / "reranked-a")]
+              for d in (folder / "evaluation", folder / "experiments" / "reranked-a")]
     rows = []
     for c in cases:
         r = measure(c, ask(engine, model, c["query"]))
@@ -98,7 +98,7 @@ def evaluate(engine, model, folder):
         print(c["query_id"], r["status"], r["model_calls"], "calls", flush=True)
     settings = (f"{model.params['model']} | Dense@{engine.dense_k} + BM25@{engine.sparse_k} "
                 f"| RRF k={engine.rrf_k} | {len(rows)} queries")
-    with TemporaryDirectory(dir=folder) as tmp:
+    with TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp) / target.name
         stage.mkdir()
         (stage / "comparison.md").write_text(report(old, a, rows, settings),

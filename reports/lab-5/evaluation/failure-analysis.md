@@ -17,7 +17,7 @@ complex queries below test that capability, not that exact example.
 | All in scope | 31 | 25 | 19 | 12 | 16 |
 
 Manual review here compares the final answer with the expected facts in the
-[gold set](../../tests/gold-set.jsonl). It allows paraphrases and alternative
+[gold set](../../../tests/gold-set.jsonl). It allows paraphrases and alternative
 sources, requires every requested fact and gives no credit for partial answers
 or abstentions on in-scope questions. Of the 19 accepted answers, q006,
 q010 and q026 fail that criterion. The estimate of 16/31 (51.61%) is a
