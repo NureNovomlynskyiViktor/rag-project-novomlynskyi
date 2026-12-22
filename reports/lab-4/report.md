@@ -5,6 +5,11 @@ using 6,304 chunks from 1,500 Witcher Wiki articles. On the 25 labeled queries,
 hybrid search retrieved the reference in the first five results 22 times.
 BM25 reached the same total on a different set of questions.
 
+## Submission materials
+
+- [Full laboratory report (PDF, Ukrainian)](report.pdf)
+- [Video defense (YouTube, 4:25)](https://youtu.be/UrGPnXJfwx0)
+
 ## From question to context
 
 1. [Dense search](../../src/retrieval/dense.py) embeds the question with
